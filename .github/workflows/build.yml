@@ -13,6 +13,8 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
       - uses: android-actions/setup-android@v3
+        with:
+          accept-sdk-license: true
       - name: Build
         run: |
           gradle wrapper --gradle-version 8.5
@@ -22,3 +24,4 @@ jobs:
         with:
           name: Beacon-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+          
